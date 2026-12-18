@@ -271,7 +271,7 @@ FAST_CODE_NOINLINE bool pwmTelemetryDecode(void)
 
             uint16_t rawValue;
 
-            if (edges_neg > MIN_GCR_EDGES) {
+            if (edges_neg + edges_pos > MIN_GCR_EDGES) {
                 dshotTelemetryState.readCount++;
                 memset(dmaMotors[i].dmaBuffer, 0, DSHOT_DMA_BUFFER_ALLOC_SIZE * 4);
                 uint32_t len = combine_edge_data(dmaMotors[i].dmaBuffer_pos_edge, dmaMotors[i].dmaBuffer_neg_edge, dmaMotors[i].dmaBuffer, edges_pos, edges_neg);
